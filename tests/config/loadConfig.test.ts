@@ -78,9 +78,7 @@ describe('loadConfigFromFile', () => {
 		vi.stubEnv('CONFIG', missing);
 
 		expect(loadConfigFromFile()).toEqual(defaultConfig);
-		expect(JSON.parse(stderrOutput())).toMatchObject({
-			message: expect.stringContaining(missing),
-		});
+		expect(stderrOutput()).toContain(missing);
 		expect(stderrOutput()).toContain('does not exist');
 	});
 
@@ -181,27 +179,6 @@ describe('parseConfig', () => {
 				parse({ defaultWiki: 'w', wikis: { w: { ...baseWiki, token: null, readOnly: 'yes' } } }),
 			).toThrow('Config error: wikis.w.readOnly must be a boolean');
 		});
-	});
-
-	describe('OAuth write grants', () => {
-		it('preserves configured grants', () => {
-			const config = parse({
-				defaultWiki: 'w',
-				wikis: { w: { ...baseWiki, oauth2RequiredWriteGrants: ['createeditmovepage'] } },
-			});
-			expect(config.wikis.w.oauth2RequiredWriteGrants).toEqual(['createeditmovepage']);
-		});
-		it.each([null, [], [''], ['edit', 1], 'edit'])(
-			'rejects invalid grant configuration',
-			(grants) => {
-				expect(() =>
-					parse({
-						defaultWiki: 'w',
-						wikis: { w: { ...baseWiki, oauth2RequiredWriteGrants: grants } },
-					}),
-				).toThrow('oauth2RequiredWriteGrants must be a non-empty array of grants');
-			},
-		);
 	});
 
 	describe('bot', () => {
@@ -429,24 +406,22 @@ describe('parseConfig', () => {
 			expect(config.uploadDirs).toEqual(['/var/lib/uploads', '/tmp/incoming']);
 		});
 
-		it('parses MCP_UPLOAD_DIRS with the platform path separator', () => {
-			const dirs = [path.resolve('a'), path.resolve('b')];
+		it('parses MCP_UPLOAD_DIRS env var with colon separator', () => {
 			const config = parse(
 				{ defaultWiki: 'w', wikis: { w: baseWiki } },
-				{ MCP_UPLOAD_DIRS: dirs.join(path.delimiter) },
+				{ MCP_UPLOAD_DIRS: '/a:/b' },
 			);
 
-			expect(config.uploadDirs).toEqual(dirs);
+			expect(config.uploadDirs).toEqual(['/a', '/b']);
 		});
 
 		it('unions config.json and env-var sources, dedup after canonicalisation', () => {
-			const [a, b, c] = ['a', 'b', 'c'].map((dir) => path.resolve(dir));
 			const config = parse(
-				{ defaultWiki: 'w', wikis: { w: baseWiki }, uploadDirs: [b, c] },
-				{ MCP_UPLOAD_DIRS: [a, b].join(path.delimiter) },
+				{ defaultWiki: 'w', wikis: { w: baseWiki }, uploadDirs: ['/b', '/c'] },
+				{ MCP_UPLOAD_DIRS: '/a:/b' },
 			);
 
-			expect(config.uploadDirs).toEqual([a, b, c]);
+			expect(config.uploadDirs).toEqual(['/a', '/b', '/c']);
 		});
 
 		it('treats empty MCP_UPLOAD_DIRS as unset', () => {
@@ -469,20 +444,8 @@ describe('parseConfig', () => {
 
 		it('throws when MCP_UPLOAD_DIRS contains a relative entry', () => {
 			expect(() =>
-				parse(
-					{ defaultWiki: 'w', wikis: { w: baseWiki } },
-					{ MCP_UPLOAD_DIRS: [path.resolve('ok'), 'relative'].join(path.delimiter) },
-				),
+				parse({ defaultWiki: 'w', wikis: { w: baseWiki } }, { MCP_UPLOAD_DIRS: '/ok:relative' }),
 			).toThrow(/must be absolute/);
-		});
-
-		it.skipIf(process.platform !== 'win32')('accepts multiple Windows drive paths', () => {
-			const dirs = ['C:\\uploads', 'D:\\wiki-uploads'];
-			const config = parse(
-				{ defaultWiki: 'w', wikis: { w: baseWiki } },
-				{ MCP_UPLOAD_DIRS: dirs.join(';') },
-			);
-			expect(config.uploadDirs).toEqual(dirs);
 		});
 
 		it('throws when an entry cannot be canonicalised', () => {

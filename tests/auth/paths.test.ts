@@ -1,16 +1,13 @@
 // tests/auth/paths.test.ts
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as path from 'node:path';
-import * as os from 'node:os';
 import { getCredentialsPath, getProxyStorePath } from '../../src/auth/paths.ts';
-
-const originalPlatform = process.platform;
 
 afterEach(() => {
 	vi.unstubAllEnvs();
 	vi.restoreAllMocks();
 	// Restore platform in case a test changed it
-	Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true });
+	Object.defineProperty(process, 'platform', { value: process.platform, configurable: true });
 });
 
 describe('getCredentialsPath', () => {
@@ -28,10 +25,10 @@ describe('getCredentialsPath', () => {
 	it('falls back to ~/.config on Linux/macOS when XDG unset', () => {
 		vi.stubEnv('MCP_OAUTH_CREDENTIALS_FILE', '');
 		vi.stubEnv('XDG_CONFIG_HOME', '');
-		const home = os.homedir();
+		vi.stubEnv('HOME', '/home/u');
 		Object.defineProperty(process, 'platform', { value: 'darwin', configurable: true });
 		expect(getCredentialsPath()).toBe(
-			path.join(home, '.config', 'mediawiki-mcp', 'credentials.json'),
+			path.join('/home/u', '.config', 'mediawiki-mcp', 'credentials.json'),
 		);
 	});
 	it('uses %APPDATA% on win32', () => {

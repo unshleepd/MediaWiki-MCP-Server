@@ -6,14 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-### Added
-
-- An optional `oauth2RequiredWriteGrants` wiki setting verifies MediaWiki OAuth grants before each stdio write.
-
-### Fixed
-
-- `MCP_UPLOAD_DIRS` accepts Windows drive paths and uses `;` as the list separator on Windows.
-
 ## [0.22.0] - 2026-11-26
 
 ### Breaking changes
