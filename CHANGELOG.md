@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
-- An optional `oauth2RequiredWriteGrants` wiki setting verifies MediaWiki OAuth grants before each stdio write.
+- An optional `oauth2RequiredWriteGrants` wiki setting verifies MediaWiki OAuth grants before each stdio write. When any wiki uses it, dynamically added wikis are read-only.
 
 ### Fixed
 

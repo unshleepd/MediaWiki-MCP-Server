@@ -50,7 +50,7 @@ Every tool that operates on a wiki accepts an optional `wiki` argument naming th
 
 | Name | Description |
 |---|---|
-| `add-wiki` | Add a wiki as an MCP resource from its URL. Disabled when `allowWikiManagement` is `false`. |
+| `add-wiki` | Add a wiki as an MCP resource from its URL. Disabled when `allowWikiManagement` is `false`. Added wikis are read-only when any configured wiki has `oauth2RequiredWriteGrants` or all configured wikis are read-only. |
 | `remove-wiki` | Remove a wiki resource. Disabled when `allowWikiManagement` is `false` or fewer than two wikis are configured. |
 
 #### OAuth
