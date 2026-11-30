@@ -74,6 +74,8 @@ The sync script checks that last edit was made, and stops on the first target mi
 
 ## Testing an install
 
+To install a specific Git revision, use `npm install "git+https://github.com/unshleepd/MediaWiki-MCP-Server.git#<full-commit-sha>"`. npm runs `prepare` on the Git checkout to build `dist`; Git, development dependencies and lifecycle scripts must be available. Do not use `--ignore-scripts` for this install.
+
 Both CLIs accept a local directory as a marketplace source, so an install can be exercised before publishing. From the repository root:
 
 ```bash

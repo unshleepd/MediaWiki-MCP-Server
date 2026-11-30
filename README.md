@@ -58,7 +58,8 @@ Every tool that operates on a wiki accepts an optional `wiki` argument naming th
 | Name | Description |
 |---|---|
 | `oauth-logout` | Remove stored OAuth tokens. Stdio only. |
-| `oauth-status` | List stored OAuth tokens with scopes and expiry (no token values). Stdio only. |
+| `oauth-status` | List stored OAuth token metadata and expiry (no token values). Stored scopes are not proof of current token grants. Stdio only. |
+| `verify-oauth-write-grants` | Check the configured required write grants against the current OAuth token. Stdio only. |
 
 #### Extension packs
 

@@ -12,7 +12,7 @@ import type { Tool } from '../../src/runtime/tool.ts';
 
 const NON_WRITE_TOOL_NAMES = ['get-page', 'search-page'];
 const WIKI_SET_TOOL_NAMES = ['add-wiki', 'remove-wiki', 'list-wikis'];
-const STDIO_ONLY_TOOL_NAMES = ['oauth-status', 'oauth-logout'];
+const STDIO_ONLY_TOOL_NAMES = ['oauth-status', 'oauth-logout', 'verify-oauth-write-grants'];
 
 interface MockTool {
 	enabled: boolean;
