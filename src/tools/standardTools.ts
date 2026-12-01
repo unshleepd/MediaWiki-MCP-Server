@@ -30,6 +30,7 @@ import { updateFile } from './update-file.ts';
 import { updateFileFromUrl } from './update-file-from-url.ts';
 import { oauthStatus } from './oauth-status.ts';
 import { oauthLogout } from './oauth-logout.ts';
+import { verifyOAuthWriteGrants } from './verify-oauth-write-grants.ts';
 
 // Every tool but the wiki-management ones: the core tools and each extension
 // pack's. registerAllTools registers this list and the read-only gate reads it,
@@ -70,5 +71,6 @@ export const standardTools: Tool<any>[] = [
 	updateFileFromUrl,
 	oauthStatus,
 	oauthLogout,
+	verifyOAuthWriteGrants,
 	...extensionPacks.flatMap((pack) => pack.tools),
 ];

@@ -8,7 +8,7 @@ export const oauthStatus: Tool<Record<string, never>, SharedContext> = {
 	wikiScoped: false,
 	offeredWhen: (c) => c.transport === 'stdio',
 	description:
-		'Lists wikis with stored OAuth tokens, their scopes, and expiry. Stdio only. Never returns token values.',
+		'Lists wikis with stored OAuth token metadata and expiry. Stored scopes are not proof of current token grants. For the configured write-grant check, use verify-oauth-write-grants. Stdio only. Never returns token values.',
 	inputSchema: {},
 	annotations: {
 		title: 'OAuth status',

@@ -61,6 +61,7 @@ describe('createServer tool offering', () => {
 		const names = await offeredToolNames(fakeContext());
 
 		expect(names).toContain('oauth-status');
+		expect(names).toContain('verify-oauth-write-grants');
 	});
 
 	it('leaves the stored sign-in tools out over HTTP', async () => {
@@ -70,6 +71,7 @@ describe('createServer tool offering', () => {
 
 		expect(names).toContain('get-page');
 		expect(names).not.toContain('oauth-status');
+		expect(names).not.toContain('verify-oauth-write-grants');
 	});
 });
 

@@ -9,10 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Added
 
 - An optional `oauth2RequiredWriteGrants` wiki setting verifies MediaWiki OAuth grants before each stdio write. When any wiki uses it, dynamically added wikis are read-only.
+- `verify-oauth-write-grants` checks the configured write grants against the current stdio OAuth token without writing to the wiki.
 
 ### Fixed
 
 - `MCP_UPLOAD_DIRS` accepts Windows drive paths and uses `;` as the list separator on Windows.
+- Installing from a Git commit builds the CLI before packaging.
 
 ## [0.22.0] - 2026-11-26
 
